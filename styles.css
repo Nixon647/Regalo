@@ -1,0 +1,1141 @@
+/* =================================================== */
+/* EDITA LOS COLORES PRINCIPALES AQUÍ */
+/* =================================================== */
+:root {
+    /* Fondo principal de la app */
+    --bg-color-main: #0f172a;
+    /* Azul muy oscuro */
+    --bg-gradient-top: #1e1b4b;
+    /* Morado muy oscuro */
+    --bg-gradient-bottom: #020617;
+    /* Casi negro */
+
+    /* Colores primarios y secundarios */
+    --primary-color: #6366f1;
+    /* Azul índigo */
+    --secondary-color: #a855f7;
+    /* Morado vibrante */
+    --accent-color: #ec4899;
+    /* Rosa neón / Acento */
+
+    /* Colores de las Cartas Brillosas (Shiny) */
+    --shiny-glow-color: rgba(236, 72, 153, 0.8);
+    --shiny-border-glow: #fde047;
+    /* Amarillo dorado brillante */
+    --shiny-holographic-1: #ff0080;
+    --shiny-holographic-2: #7928ca;
+    --shiny-holographic-3: #00d4ff;
+
+    /* Textos */
+    --text-color-light: #f8fafc;
+    --text-color-muted: #94a3b8;
+    --text-color-dark: #0f172a;
+
+    /* Cuadrícula de fondo (Grid) */
+    --grid-color: rgba(99, 102, 241, 0.1);
+
+    /* Tipografía */
+    --font-headers: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* =================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(circle at top, var(--bg-gradient-top), var(--bg-gradient-bottom));
+    background-attachment: fixed;
+    color: var(--text-color-light);
+    font-family: var(--font-body);
+    overflow: hidden;
+    /* Evitar scroll nativo para app style */
+    user-select: none;
+    /* Prevenir selección de texto */
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fondo con patrón de Cuadrícula (Grid) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* Utils */
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: flex !important;
+}
+
+/* -------------------------------------
+   SCREENS
+--------------------------------------*/
+.screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: opacity 0.4s ease;
+}
+
+/* -------------------------------------
+   PANTALLA DE LOGIN
+--------------------------------------*/
+#login-screen {
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, var(--bg-gradient-top), var(--bg-gradient-bottom));
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 90%;
+    width: 350px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.login-title {
+    font-family: var(--font-headers);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--text-color-light);
+}
+
+.login-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-color-muted);
+    margin-bottom: 30px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+
+}
+
+#login-error {
+    color: #ef4444;
+    /* Rojo error */
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#login-btn {
+    position: relative !important;
+    bottom: auto !important;
+}
+
+
+/* -------------------------------------
+   PANTALLA HOME
+--------------------------------------*/
+#home-screen {
+    padding: 20px 0;
+    overflow: hidden;
+    /* Carrusel requiere no scroll en home */
+    align-items: center;
+    justify-content: flex-start;
+}
+
+header {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.logo-container img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.bouncing-logo {
+    animation: bounce 3s infinite ease-in-out;
+}
+
+#main-logo {
+    max-width: 250px;
+    height: auto;
+    display: flex;
+    margin: 0 auto;
+    transform: translateX(45px);
+}
+
+.pack-logo-small {
+    max-width: 70%;
+    height: auto;
+    pointer-events: none;
+    transform: translateX(25px);
+}
+
+
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.progress-container {
+    width: 90%;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    border-radius: 6px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color-muted);
+}
+
+/* -------------------------------------
+   CARRUSEL DE SOBRES
+--------------------------------------*/
+.carousel-container {
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+    overflow: hidden;
+    padding-top: 20px;
+    padding-bottom: 40px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.packs-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 30px;
+    padding: 0 50vw;
+    /* Permite centrar el primer y último elemento */
+    align-items: center;
+    height: 100%;
+}
+
+/* Ocultar barra de desplazamiento */
+.packs-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.packs-carousel {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.swipe-hint {
+    text-align: center;
+    color: var(--text-color-muted);
+    font-size: 0.9rem;
+    margin-top: 10px;
+    animation: fade-pulse 2s infinite;
+}
+
+@keyframes fade-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Diseño Realista del Sobre Foil */
+.pack-item {
+    scroll-snap-align: center;
+    flex-shrink: 0;
+    width: 180px;
+    aspect-ratio: 2.2 / 3.5;
+    background: linear-gradient(135deg, #1e1b4b, #4338ca, #312e81);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s, opacity 0.4s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform-origin: center bottom;
+}
+
+/* Bordes dentados (termosellados) superior e inferior */
+.pack-item::before,
+.pack-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: repeating-linear-gradient(90deg,
+            rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 2px,
+            transparent 2px, transparent 4px);
+    z-index: 5;
+}
+
+.pack-item::before {
+    top: 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.pack-item::after {
+    bottom: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Reflejo Foil del sobre */
+.pack-foil-glare {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-20deg);
+    animation: shine-pack 4s infinite;
+    z-index: 2;
+}
+
+/* Estados del Carrusel */
+.pack-item.focused {
+    transform: scale(1.3) translateY(-15px);
+    filter: brightness(1.2) drop-shadow(0 20px 40px rgba(99, 102, 241, 0.6));
+    z-index: 10;
+}
+
+.pack-item.unfocused {
+    transform: scale(0.85) perspective(500px) rotateY(15deg);
+    filter: blur(2px) brightness(0.6);
+    opacity: 0.7;
+    z-index: 5;
+}
+
+.pack-item.opened {
+    filter: grayscale(1) brightness(0.3) !important;
+    pointer-events: none;
+    opacity: 0.4 !important;
+}
+
+.pack-item-number {
+    position: absolute;
+    top: 25px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: var(--font-headers);
+    font-size: 0.9rem;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* -------------------------------------
+   PANTALLA DE APERTURA (OPENING SCREEN)
+--------------------------------------*/
+#opening-screen {
+    background: rgba(2, 6, 23, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+#pack-opening-animation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+.pack-wrapper {
+    width: 250px;
+    height: 380px;
+    background: linear-gradient(135deg, #1e1b4b, #4338ca, #312e81);
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.4);
+    position: relative;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.pack-wrapper::before,
+.pack-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: repeating-linear-gradient(90deg,
+            rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 3px,
+            transparent 3px, transparent 6px);
+}
+
+.pack-wrapper::before {
+    top: 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.pack-wrapper::after {
+    bottom: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Animación y zona interactiva de CORTE */
+.cut-area {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    cursor: ew-resize;
+    /* Cursor de arrastre horizontal */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cut-line {
+    width: 90%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg,
+            rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0.5) 10px,
+            transparent 10px, transparent 20px);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cut-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--cut-progress, 0%);
+    /* Se modifica mediante JS */
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    transition: width 0.1s;
+}
+
+.pack-wrapper:hover {
+    transform: scale(1.02) rotateY(5deg);
+}
+
+.pack-wrapper.opening {
+    animation: tear-open 1.5s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes tear-open {
+    0% {
+        transform: scale(1) translateY(0);
+        filter: brightness(1);
+    }
+
+    15% {
+        transform: scale(1.05) translateY(0) rotate(2deg);
+        filter: brightness(1.2);
+    }
+
+    30% {
+        transform: scale(1.1) translateY(-10px) rotate(-2deg);
+        filter: brightness(1.5);
+        clip-path: polygon(0 15%, 100% 15%, 100% 100%, 0 100%);
+    }
+
+    70% {
+        transform: scale(0.5) translateY(100px);
+        filter: brightness(2);
+        opacity: 0;
+        clip-path: polygon(0 15%, 100% 15%, 100% 100%, 0 100%);
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+        display: none;
+    }
+}
+
+.pack-logo-small {
+    max-width: 80%;
+    pointer-events: none;
+}
+
+.instruction-text {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-color-light);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.heartbeat {
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+/* -------------------------------------
+   INTERFAZ DE CARTAS REVELADAS
+--------------------------------------*/
+#cards-reveal-container {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    perspective: 1200px;
+}
+
+.cards-stack {
+    position: relative;
+    width: 300px;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    transform-origin: center center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s, box-shadow 0.6s;
+    user-select: none;
+    backface-visibility: hidden;
+
+    /* Layout interno */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    color: var(--text-color-dark);
+}
+
+/* Estado cuando la carta entra a pantalla */
+.card.incoming {
+    transform: translateY(100vh) scale(0.5) rotateY(180deg);
+    opacity: 0;
+}
+
+/* Estado activo (visible para el usuario) */
+.card.active-card {
+    transform: translateY(0) scale(1) rotateY(0deg);
+    opacity: 1;
+    z-index: 50;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Estado al ser deslizada/descartada a la izquierda */
+.card.swiped-out-left {
+    transform: translateX(-150vw) rotate(-20deg);
+    opacity: 0;
+}
+
+/* Estado al ser deslizada/descartada a la derecha */
+.card.swiped-out-right {
+    transform: translateX(150vw) rotate(20deg);
+    opacity: 0;
+}
+
+/* Diseño interno de la carta */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 10px;
+}
+
+.card-category {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.card-rarity {
+    font-size: 0.8rem;
+}
+
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    font-family: var(--font-headers);
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+.card-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 10px;
+}
+
+/* Categorías Temas Visuales */
+.card[data-category="Afecto"] {
+    background: linear-gradient(145deg, #fff, #ffe4e6);
+}
+
+.card[data-category="Humor"] {
+    background: linear-gradient(145deg, #fff, #fef08a);
+}
+
+.card[data-category="Motivación"] {
+    background: linear-gradient(145deg, #fff, #dcfce3);
+}
+
+.card[data-category="Recuerdos"] {
+    background: linear-gradient(145deg, #fff, #e0e7ff);
+}
+
+/* -------------------------------------
+   TARJETAS BRILLANTES (SHINY)
+--------------------------------------*/
+.card.shiny {
+    background: #0f172a;
+    color: white;
+    border: 2px solid var(--shiny-border-glow);
+    box-shadow: 0 0 30px var(--shiny-glow-color), inset 0 0 20px var(--shiny-glow-color);
+    overflow: hidden;
+}
+
+.card.shiny .card-category {
+    color: var(--shiny-border-glow);
+    text-shadow: 0 0 5px var(--shiny-border-glow);
+}
+
+.card.shiny .card-footer {
+    color: #cbd5e1;
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.card.shiny .card-header {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Efecto Holográfico Arcoíris */
+.card.shiny::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent,
+            var(--shiny-holographic-1),
+            transparent 30%,
+            var(--shiny-holographic-2),
+            transparent 60%,
+            var(--shiny-holographic-3),
+            transparent 100%);
+    opacity: 0.15;
+    animation: rotate-holo 6s linear infinite;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+}
+
+@keyframes rotate-holo {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Brillo intenso al deslizar/mover */
+.card.shiny::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-20deg);
+    animation: shiny-flash 3s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes shiny-flash {
+    0% {
+        left: -150%;
+    }
+
+    20% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Animación de entrada ÉPICA para la carta Shiny */
+.card.shiny.active-card {
+    animation: epic-reveal 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes epic-reveal {
+    0% {
+        transform: translateY(50vh) scale(0.5) rotateY(180deg);
+        opacity: 0;
+        filter: brightness(2);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.1) rotateY(0deg);
+        opacity: 1;
+        filter: brightness(1.5) drop-shadow(0 0 50px var(--shiny-border-glow));
+    }
+
+    100% {
+        transform: translateY(0) scale(1) rotateY(0deg);
+        opacity: 1;
+        filter: brightness(1) drop-shadow(0 0 20px var(--shiny-glow-color));
+    }
+}
+
+/* -------------------------------------
+   UI DE LA PANTALLA DE CARTAS
+--------------------------------------*/
+.reveal-ui {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cards-counter {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+    position: absolute;
+    bottom: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: var(--font-headers);
+    font-weight: 700;
+    border-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 100;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* -------------------------------------
+   EFECTOS DE PARTÍCULAS
+--------------------------------------*/
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: float-particle 2s forwards linear;
+}
+
+@keyframes float-particle {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Responsive Ajustes Finos */
+@media (max-height: 650px) {
+    .pack-wrapper {
+        width: 200px;
+        height: 280px;
+    }
+
+    .cards-stack {
+        width: 250px;
+        height: 350px;
+    }
+
+    .card-body {
+        font-size: 1.1rem;
+    }
+
+    .btn-primary {
+        bottom: 20px;
+    }
+
+    .reveal-ui {
+        bottom: 20px;
+    }
+}
+
+/* -------------------------------------
+   PANTALLA DE ÁLBUM Y BOTÓN
+--------------------------------------*/
+.btn-album {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-family: var(--font-headers);
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-album:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.btn-album:active {
+    transform: scale(0.95);
+}
+
+#album-screen {
+    padding: 20px;
+    overflow-y: auto;
+    background: var(--bg-color-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.album-header {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-top: 10px;
+}
+
+.album-header h2 {
+    font-family: var(--font-headers);
+    font-size: 1.8rem;
+    color: var(--text-color-light);
+    margin-right: auto;
+    margin-left: 20px;
+}
+
+.btn-back {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-back:active {
+    opacity: 0.7;
+}
+
+.album-progress {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 800px;
+    padding-bottom: 50px;
+}
+
+/* Carta miniatura en el álbum */
+.album-card-mini {
+    aspect-ratio: 2.5 / 3.5;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    color: var(--text-color-dark);
+    transition: transform 0.2s;
+    overflow: hidden;
+    position: relative;
+}
+
+.album-card-mini:hover {
+    transform: scale(1.05);
+}
+
+.album-card-mini .mini-category {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 2px;
+}
+
+.album-card-mini .mini-text {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    font-family: var(--font-headers);
+    font-weight: 600;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+}
+
+.album-card-mini.shiny {
+    background: #0f172a;
+    color: white;
+    border: 1px solid var(--shiny-border-glow);
+    box-shadow: 0 0 10px var(--shiny-glow-color);
+}
+
+.album-card-mini.shiny .mini-category {
+    color: var(--shiny-border-glow);
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.album-card-mini.shiny::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    animation: shine-pack 4s infinite;
+}
+
+/* -------------------------------------
+   MODAL PARA CARTAS
+--------------------------------------*/
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    height: 420px;
+}
+
+/* El card dentro del modal se ajustará automáticamente por flex */
+.modal-content .card {
+    position: relative;
+    transform: none;
+    /* Resetear transforms que pudiera tener la clase .card */
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    margin-bottom: 30px;
+    z-index: 201;
+}
+
+/* Botón cerrar modal se superpone o queda abajo */
+#btn-close-modal {
+    position: relative;
+    bottom: 0;
+    margin-top: 20px;
+}

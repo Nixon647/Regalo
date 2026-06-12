@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>22 Gift</title>
+    <!-- Favicon / PWA Meta -->
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <!-- Google Fonts para una tipografía moderna -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Pantalla de Login -->
+    <section id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1 class="login-title">Ingresa la clave</h1>
+            <input type="password" id="login-password" placeholder="Contraseña..." class="login-input">
+            <button id="login-btn" class="btn-primary">Entrar</button>
+            <p id="login-error" class="hidden">Clave incorrecta.</p>
+        </div>
+    </section>
+
+    <!-- Pantalla de Inicio y Selección de Sobres -->
+    <main id="home-screen" class="screen hidden">
+        <header>
+            <div class="logo-container">
+                <!-- ======================================== -->
+                <!-- INSERTAR EL LOGOTIPO DEL PAQUETE DE REFUERZO AQUÍ -->
+                <!-- Reemplaza el src de abajo por la ruta de tu imagen, ej: src="mi-logo.png" -->
+                <!-- ======================================== -->
+                <img src="tcg-logo.png" alt="TCG Logo" id="main-logo" class="bouncing-logo">
+            </div>
+        </header>
+
+        <section class="carousel-container">
+            <div class="packs-carousel" id="packs-grid">
+                <!-- Los sobres se generarán dinámicamente aquí mediante JS -->
+            </div>
+
+        </section>
+
+        <!-- Botón para abrir el Álbum -->
+        <button id="btn-open-album" class="btn-album">
+            Álbum
+        </button>
+    </main>
+
+    <!-- Pantalla de Apertura de Sobre y Revelación de Cartas -->
+    <section id="opening-screen" class="screen hidden">
+        <!-- Contenedor para animación de apertura inicial del sobre -->
+        <div id="pack-opening-animation" class="active">
+            <div class="pack-wrapper" id="pack-to-open">
+                <!-- Visual del sobre a abrir -->
+                <div class="pack-front">
+                    <!-- ======================================== -->
+                    <!-- LOGO DEL SOBRE A ABRIR (Reemplazar también) -->
+                    <!-- ======================================== -->
+                    <img src="pack-logo.png" alt="Logo" class="pack-logo-small">
+                    <div class="pack-design"></div>
+                </div>
+                <!-- Línea de corte interactiva -->
+                <div class="cut-area" id="cut-area">
+                    <div class="cut-line" id="cut-line"></div>
+                </div>
+            </div>
+            <p class="instruction-text heartbeat" id="opening-instruction">
+            </p>
+        </div>
+
+        <!-- Contenedor de visualización de cartas (Oculto hasta que se abra el sobre) -->
+        <div id="cards-reveal-container" class="hidden">
+            <div class="cards-stack" id="cards-stack">
+                <!-- Las cartas se inyectarán dinámicamente aquí mediante JS -->
+            </div>
+            <div class="reveal-ui">
+                <p class="instruction-text"></p>
+                <div class="cards-counter" id="cards-counter">1 / 10</div>
+            </div>
+        </div>
+
+        <!-- Botón para cerrar y volver a los sobres (Aparece al final de la última carta) -->
+        <button id="btn-finish-pack" class="hidden btn-primary">Volver</button>
+    </section>
+
+    <!-- Efectos visuales de fondo (Generador de partículas) -->
+    <div id="particles-container"></div>
+
+    <!-- Pantalla del Álbum -->
+    <section id="album-screen" class="screen hidden">
+        <header class="album-header">
+            <button id="btn-close-album" class="btn-back">&larr; </button>
+            <h2>Tu Colección</h2>
+        </header>
+
+        <!-- Contenedor de progreso movido aquí -->
+        <div class="progress-container album-progress">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-stats">
+                <span id="packs-opened">0</span> / 22 Sobres Abiertos
+                <span id="progress-percent">0%</span>
+            </div>
+        </div>
+
+        <div class="album-grid" id="album-grid">
+            <!-- Las cartas se inyectarán aquí mediante JS -->
+        </div>
+    </section>
+
+    <!-- Modal para Ver Cartas en Grande -->
+    <div id="card-modal" class="modal hidden">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="card" id="modal-card">
+                <!-- Estructura de la carta para el modal -->
+            </div>
+            <button id="btn-close-modal" class="btn-primary">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=1"></script>
+</body>
+
+</html>
